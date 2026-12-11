@@ -1,0 +1,34 @@
+digraph model {
+rankdir=LR; nodesep=0.35; ranksep=1.3; splines=true; bgcolor="white";
+node [shape=plain fontname="Helvetica" fontsize=10]; edge [color="#6b7280" arrowsize=0.6];
+fact_booking [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#fde68a"><B>fact_booking</B></TD></TR><TR><TD ALIGN="LEFT">booking_id PK</TD></TR><TR><TD ALIGN="LEFT">property_sk FK</TD></TR><TR><TD ALIGN="LEFT">room_type_sk FK</TD></TR><TR><TD ALIGN="LEFT">guest_sk FK</TD></TR><TR><TD ALIGN="LEFT">booking_date FK</TD></TR><TR><TD ALIGN="LEFT">check_in_date FK</TD></TR><TR><TD ALIGN="LEFT">check_out_date FK</TD></TR><TR><TD ALIGN="LEFT">nights, num_guests, status, channel</TD></TR><TR><TD ALIGN="LEFT">currency, rate_per_night, total_amount</TD></TR><TR><TD ALIGN="LEFT">fx_rate, total_amount_inr</TD></TR><TR><TD ALIGN="LEFT">updated_at, batch_date, last_batch_date</TD></TR></TABLE>>];
+fact_guest_stay [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#fde68a"><B>fact_guest_stay</B></TD></TR><TR><TD ALIGN="LEFT">stay_id PK</TD></TR><TR><TD ALIGN="LEFT">booking_id (checked vs fact_booking)</TD></TR><TR><TD ALIGN="LEFT">property_sk FK</TD></TR><TR><TD ALIGN="LEFT">room_type_sk FK</TD></TR><TR><TD ALIGN="LEFT">guest_sk FK</TD></TR><TR><TD ALIGN="LEFT">check_in_date FK</TD></TR><TR><TD ALIGN="LEFT">check_out_date FK</TD></TR><TR><TD ALIGN="LEFT">nights, room_number</TD></TR><TR><TD ALIGN="LEFT">currency, amount_charged</TD></TR><TR><TD ALIGN="LEFT">fx_rate, amount_charged_inr</TD></TR><TR><TD ALIGN="LEFT">updated_at, batch_date, last_batch_date</TD></TR></TABLE>>];
+fact_review [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#fde68a"><B>fact_review</B></TD></TR><TR><TD ALIGN="LEFT">review_id PK</TD></TR><TR><TD ALIGN="LEFT">booking_id (checked vs fact_booking)</TD></TR><TR><TD ALIGN="LEFT">property_sk FK</TD></TR><TR><TD ALIGN="LEFT">guest_sk FK</TD></TR><TR><TD ALIGN="LEFT">review_date FK</TD></TR><TR><TD ALIGN="LEFT">rating (1-5), review_text</TD></TR><TR><TD ALIGN="LEFT">updated_at, batch_date, last_batch_date</TD></TR></TABLE>>];
+fact_room_inventory [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#fde68a"><B>fact_room_inventory</B></TD></TR><TR><TD ALIGN="LEFT">property_sk PK,FK</TD></TR><TR><TD ALIGN="LEFT">room_type_sk PK,FK</TD></TR><TR><TD ALIGN="LEFT">inventory_date PK,FK</TD></TR><TR><TD ALIGN="LEFT">total_rooms, available_rooms</TD></TR><TR><TD ALIGN="LEFT">base_rate, currency, fx_rate, base_rate_inr</TD></TR><TR><TD ALIGN="LEFT">updated_at, batch_date, last_batch_date</TD></TR></TABLE>>];
+dim_property [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#bfdbfe"><B>dim_property</B></TD></TR><TR><TD ALIGN="LEFT">property_sk PK</TD></TR><TR><TD ALIGN="LEFT">property_id (natural key)</TD></TR><TR><TD ALIGN="LEFT">name, city, state</TD></TR><TR><TD ALIGN="LEFT">star_rating, quote_currency</TD></TR></TABLE>>];
+dim_room_type [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#bfdbfe"><B>dim_room_type</B></TD></TR><TR><TD ALIGN="LEFT">room_type_sk PK</TD></TR><TR><TD ALIGN="LEFT">room_type_code (STD DLX SUP FAM EXE STE)</TD></TR><TR><TD ALIGN="LEFT">room_type_name, max_occupancy</TD></TR></TABLE>>];
+dim_guest [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#bfdbfe"><B>dim_guest</B></TD></TR><TR><TD ALIGN="LEFT">guest_sk PK</TD></TR><TR><TD ALIGN="LEFT">guest_key (hash of e-mail / phone)</TD></TR><TR><TD ALIGN="LEFT">full_name, email, phone</TD></TR><TR><TD ALIGN="LEFT">first_seen_date, last_seen_date</TD></TR></TABLE>>];
+dim_date [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#bfdbfe"><B>dim_date</B></TD></TR><TR><TD ALIGN="LEFT">date_id PK</TD></TR><TR><TD ALIGN="LEFT">year, quarter, month, day, iso_dow</TD></TR><TR><TD ALIGN="LEFT">is_weekend, is_holiday, holiday_name</TD></TR><TR><TD ALIGN="LEFT">is_long_weekend, is_winter_season</TD></TR></TABLE>>];
+guest_xref [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#e5e7eb"><B>guest_xref</B></TD></TR><TR><TD ALIGN="LEFT">source_guest_id PK</TD></TR><TR><TD ALIGN="LEFT">guest_sk FK  (duplicate profiles map to one guest)</TD></TR></TABLE>>];
+ref_room_type_map [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#e5e7eb"><B>ref_room_type_map</B></TD></TR><TR><TD ALIGN="LEFT">property_id + label_norm PK</TD></TR><TR><TD ALIGN="LEFT">source_label</TD></TR><TR><TD ALIGN="LEFT">room_type_code FK  (renamed room types)</TD></TR></TABLE>>];
+ref_fx_rate [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#e5e7eb"><B>ref_fx_rate</B></TD></TR><TR><TD ALIGN="LEFT">rate_date PK</TD></TR><TR><TD ALIGN="LEFT">usd_inr</TD></TR></TABLE>>];
+fact_booking -> dim_property;
+fact_booking -> dim_room_type;
+fact_booking -> dim_guest;
+fact_booking -> dim_date;
+fact_guest_stay -> dim_property;
+fact_guest_stay -> dim_room_type;
+fact_guest_stay -> dim_guest;
+fact_guest_stay -> dim_date;
+fact_review -> dim_property;
+fact_review -> dim_guest;
+fact_review -> dim_date;
+fact_room_inventory -> dim_property;
+fact_room_inventory -> dim_room_type;
+fact_room_inventory -> dim_date;
+guest_xref -> dim_guest;
+ref_room_type_map -> dim_property;
+ref_room_type_map -> dim_room_type;
+fact_guest_stay -> fact_booking [style=dashed];
+fact_review -> fact_booking [style=dashed];
+}

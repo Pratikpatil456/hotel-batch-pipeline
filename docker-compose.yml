@@ -1,0 +1,57 @@
+# docker compose run --rm generate      # one-off: create ~450k rows of source data into ./data
+# docker compose up -d                  # postgres + reviews API + schema init + Airflow UI on http://localhost:8080
+x-env: &env
+  WAREHOUSE_DSN: postgresql://postgres:postgres@postgres:5432/hotel_dw
+  REVIEWS_API_URL: http://reviews-api:8000
+  DATA_DIR: /opt/airflow/project/data
+  ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+
+x-app: &app
+  build: .
+  image: hotel-batch-pipeline
+  environment: *env
+  volumes:
+    - ./data:/opt/airflow/project/data
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hotel_dw
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hotel_dw"]
+      interval: 5s
+      retries: 12
+
+  generate:                      # run on demand, not part of `up`
+    <<: *app
+    command: python tools/generate_data.py --out /opt/airflow/project/data --no-ref
+    profiles: ["tools"]
+
+  reviews-api:                   # stands in for the real reviews API
+    <<: *app
+    command: python tools/mock_api.py
+    environment:
+      <<: *env
+      REVIEWS_FILE: /opt/airflow/project/data/api/reviews.jsonl
+      PORT: "8000"
+
+  init:                          # creates schemas, partitions and reference data (idempotent)
+    <<: *app
+    command: python -m pipeline.run init-db
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  airflow:
+    <<: *app
+    command: standalone          # scheduler + web server + admin user; password is printed in the logs
+    ports: ["8080:8080"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+      reviews-api: {condition: service_started}
+
+volumes:
+  pgdata:

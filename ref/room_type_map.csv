@@ -1,0 +1,117 @@
+property_id,source_label,room_type_code
+P01,Standard Double,STD
+P01,Std Room,STD
+P01,Premium Room,DLX
+P01,Superior Twin,SUP
+P01,SUP Room,SUP
+P01,Family Quad,FAM
+P01,Business Room,EXE
+P01,Luxury Suite,STE
+P02,Classic Room,STD
+P02,Standard Room,STD
+P02,Premium Room,DLX
+P02,Superior Twin,SUP
+P02,Fam Room,FAM
+P02,Club Room,EXE
+P02,Executive Suite,STE
+P03,Comfort Room,STD
+P03,Deluxe Room,DLX
+P03,Premium Room,DLX
+P03,Superior Twin,SUP
+P03,Family Twin,FAM
+P03,Family Room,FAM
+P03,Business Room,EXE
+P03,Executive Suite,STE
+P04,Comfort Room,STD
+P04,Standard Double,STD
+P04,Deluxe Room,DLX
+P04,DLX,DLX
+P04,SUP Room,SUP
+P04,Family Room,FAM
+P04,Executive Room,EXE
+P04,Exec Room,EXE
+P04,Junior Suite,STE
+P05,Comfort Room,STD
+P05,DLX,DLX
+P05,Superior Queen,SUP
+P05,Family Twin,FAM
+P05,Business Room,EXE
+P05,Ste,STE
+P06,Classic Room,STD
+P06,Deluxe Twin,DLX
+P06,Superior Queen,SUP
+P06,SUP Room,SUP
+P06,Family Twin,FAM
+P06,Family Room,FAM
+P06,Club Room,EXE
+P06,Business Room,EXE
+P06,Suite,STE
+P07,Standard Room,STD
+P07,Deluxe Room,DLX
+P07,DLX,DLX
+P07,SUP Room,SUP
+P07,Superior Queen,SUP
+P07,Family Twin,FAM
+P07,Family Room,FAM
+P07,Club Room,EXE
+P07,Junior Suite,STE
+P07,Ste,STE
+P08,Comfort Room,STD
+P08,Deluxe King,DLX
+P08,Superior Queen,SUP
+P08,Family Room,FAM
+P08,Club Room,EXE
+P08,Exec Room,EXE
+P08,Junior Suite,STE
+P08,Luxury Suite,STE
+P09,Classic Room,STD
+P09,Standard Room,STD
+P09,Deluxe King,DLX
+P09,Deluxe Twin,DLX
+P09,Superior Twin,SUP
+P09,SUP Room,SUP
+P09,Fam Room,FAM
+P09,Business Room,EXE
+P09,Club Room,EXE
+P09,Suite,STE
+P10,Std Room,STD
+P10,Classic Room,STD
+P10,Deluxe Twin,DLX
+P10,DLX,DLX
+P10,Superior Twin,SUP
+P10,Superior Room,SUP
+P10,Family Quad,FAM
+P10,Business Room,EXE
+P10,Ste,STE
+P11,Comfort Room,STD
+P11,Deluxe Room,DLX
+P11,Premium Room,DLX
+P11,Superior Room,SUP
+P11,Fam Room,FAM
+P11,Club Room,EXE
+P11,Luxury Suite,STE
+P12,Standard Room,STD
+P12,Deluxe Twin,DLX
+P12,SUP Room,SUP
+P12,Superior Twin,SUP
+P12,Family Quad,FAM
+P12,Family Twin,FAM
+P12,Executive Room,EXE
+P12,Exec Room,EXE
+P12,Luxury Suite,STE
+P12,Suite,STE
+P13,Std Room,STD
+P13,Deluxe Twin,DLX
+P13,Superior Twin,SUP
+P13,Superior Room,SUP
+P13,Family Twin,FAM
+P13,Business Room,EXE
+P13,Executive Room,EXE
+P13,Luxury Suite,STE
+P14,Comfort Room,STD
+P14,Deluxe Twin,DLX
+P14,SUP Room,SUP
+P14,Family Quad,FAM
+P14,Family Room,FAM
+P14,Business Room,EXE
+P14,Suite,STE

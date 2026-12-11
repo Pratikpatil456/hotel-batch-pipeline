@@ -1,0 +1,20 @@
+digraph flow {
+rankdir=TB; nodesep=0.3; ranksep=0.6; bgcolor="white";
+node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=14 width=2.5 height=1.2]; edge [color="#374151"];
+n0 [label="Sources\n3 daily CSV files\n+ reviews API" fillcolor="#fef3c7"];
+n1 [label="1 Extract\nread raw strings,\ndates after watermark" fillcolor="#dbeafe"];
+n2 [label="2 Parse and clean\ntypes, USD to INR,\nroom types, guest key" fillcolor="#dbeafe"];
+n3 [label="3 Quality checks\nnull, duplicate, ref,\nrange. Bad rows go to\nquarantine + alert" fillcolor="#fecaca"];
+n4 [label="4 Stage\nCOPY into unlogged\nstaging tables" fillcolor="#dbeafe"];
+n5 [label="5 Upsert\nON CONFLICT DO UPDATE\ninto the star schema" fillcolor="#bbf7d0"];
+n6 [label="6 Reconcile\nsource vs warehouse,\nthen move watermark\nmismatch = alert" fillcolor="#bbf7d0"];
+{rank=same; n0; n1; n2; n3}
+{rank=same; n6; n5; n4}
+n6 -> n5 [style=invis]; n5 -> n4 [style=invis];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4;
+n4 -> n5 [constraint=false];
+n5 -> n6 [constraint=false];
+}

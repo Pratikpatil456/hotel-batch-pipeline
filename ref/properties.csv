@@ -1,0 +1,15 @@
+property_id,name,city,state,star_rating,quote_currency
+P01,Brahmaputra Riverside Hotel,Guwahati,Assam,5,INR
+P02,Kamakhya Heritage Inn,Guwahati,Assam,3,INR
+P03,Dispur Business Suites,Guwahati,Assam,4,INR
+P04,Kaziranga Jungle Lodge,Kaziranga,Assam,4,USD
+P05,Shillong Pine Retreat,Shillong,Meghalaya,4,INR
+P06,Tezpur Tea Estate Stay,Tezpur,Assam,3,INR
+P07,Majuli Island Homestay,Majuli,Assam,2,INR
+P08,Tawang Monastery View,Tawang,Arunachal Pradesh,3,USD
+P09,Dibrugarh Tea Trail Resort,Dibrugarh,Assam,4,INR
+P10,Gangtok Skyline Hotel,Gangtok,Sikkim,4,INR
+P11,Cherrapunji Cloud House,Cherrapunji,Meghalaya,3,INR
+P12,Jorhat Orchid Hotel,Jorhat,Assam,3,INR
+P13,Kohima Hills Lodge,Kohima,Nagaland,3,INR
+P14,Aizawl Panorama Inn,Aizawl,Mizoram,3,INR
